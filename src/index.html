@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' http://localhost:* https://localhost:* http://127.0.0.1:* https://127.0.0.1:* http://[::1]:* https://[::1]:*"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="A chat that runs on your own machine." />
+    <meta name="color-scheme" content="dark" />
+    <title>Local Chat</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./space.css" />
+    <script src="./space.js" defer></script>
+  </head>
+  <body>
+    <header class="bar">
+      <span class="mark" aria-hidden="true"></span>
+      <div class="id">
+        <strong data-space="name">Local Chat</strong>
+        <span class="tagline" data-space="tagline">A chat that runs on your own machine.</span>
+      </div>
+      <label class="picker">
+        <span>Model</span>
+        <select id="model" aria-label="Model"></select>
+      </label>
+      <button type="button" class="ghost" id="clear">New chat</button>
+    </header>
+
+    <section id="help" class="help" hidden>
+      <h2>Can't reach your local model server</h2>
+      <p>
+        This page talks only to a model server on your own computer, at
+        <code id="endpoint">http://localhost:11434/v1</code>. Nothing you type is sent anywhere else.
+      </p>
+      <p>
+        Start <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Ollama</a>
+        and allow this page's origin, <code id="help-origin"></code>, to call it:
+      </p>
+      <pre><code id="help-cmd"></code></pre>
+      <p>If Ollama runs as a background app, set the variable and restart the app instead:</p>
+      <ul>
+        <li>Windows: <code id="help-win"></code>, then quit and reopen Ollama.</li>
+        <li>macOS: <code id="help-mac"></code>, then quit and reopen Ollama.</li>
+        <li>Linux (systemd): add <code>Environment="OLLAMA_ORIGINS=…"</code> with
+          <code>systemctl edit ollama</code>, then <code>systemctl restart ollama</code>.</li>
+      </ul>
+      <p>
+        Then pull a model if you have none (<code>ollama pull llama3.2</code>) and press
+        <button type="button" id="retry">Try again</button>.
+        Your browser may ask whether this site may reach devices on your local network: allow it.
+        Safari does not let a secure page call a local server; use another browser.
+      </p>
+    </section>
+
+    <main>
+      <ol id="log" class="log" aria-live="polite"></ol>
+    </main>
+
+    <footer>
+      <form id="composer" class="composer" autocomplete="off">
+        <textarea id="prompt" rows="2" placeholder="Message your local model…" aria-label="Message"></textarea>
+        <button type="submit" id="send" disabled>Send</button>
+        <button type="button" id="stop" class="ghost" hidden>Stop</button>
+      </form>
+      <p class="status"><span data-space="agentName">Aither</span> · <span id="status">Starting…</span></p>
+    </footer>
+
+    <noscript>
+      <p class="noscript">This Space needs JavaScript.</p>
+    </noscript>
+  </body>
+</html>
